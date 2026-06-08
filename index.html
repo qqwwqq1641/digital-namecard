@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김민수 - 디지털 명함</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(160deg, #ffffff 0%, #ddeeff 100%);
+      --card: #ffffff;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --border: #d2d2d7;
+      --shadow: 0 8px 40px rgba(0, 113, 227, 0.12), 0 2px 12px rgba(0, 0, 0, 0.06);
+      --btn-bg: #f5f5f7;
+      --btn-text: #1d1d1f;
+    }
+
+    [data-theme="dark"] {
+      --bg-gradient: linear-gradient(160deg, #0d1b3e 0%, #000000 100%);
+      --card: #1c1c1e;
+      --text-primary: #f5f5f7;
+      --text-secondary: #98989d;
+      --accent: #2997ff;
+      --accent-hover: #54b0ff;
+      --border: #3a3a3c;
+      --shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 2px 12px rgba(0, 0, 0, 0.3);
+      --btn-bg: #2c2c2e;
+      --btn-text: #f5f5f7;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      transition: background 0.4s, color 0.3s;
+    }
+
+    .toggle-wrap {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+    }
+
+    .toggle-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .toggle-btn span {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 48px 40px 40px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: -1px;
+      flex-shrink: 0;
+    }
+
+    .name {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+    }
+
+    .title-company {
+      margin-top: 6px;
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .divider {
+      width: 40px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 999px;
+      margin: 18px auto;
+      opacity: 0.5;
+    }
+
+    .bio {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      padding: 0 4px;
+    }
+
+    .contact-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--btn-bg);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--btn-text);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+      border: 1px solid var(--border);
+    }
+
+    .contact-item:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .contact-item:hover .icon {
+      color: #fff;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--accent);
+      transition: color 0.2s;
+    }
+
+    .contact-item .label {
+      color: var(--text-secondary);
+      font-size: 12px;
+      display: block;
+      line-height: 1;
+    }
+
+    .contact-item .value {
+      display: block;
+      line-height: 1.3;
+    }
+
+    .social-section {
+      margin-top: 24px;
+    }
+
+    .social-title {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--btn-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--btn-text);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.2s, border-color 0.2s, box-shadow 0.2s, color 0.2s;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .social-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: scale(1.06) translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 113, 227, 0.35);
+    }
+
+    .social-btn:hover svg {
+      color: #fff;
+    }
+
+    .social-btn svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      transition: color 0.2s;
+    }
+
+    .location {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 36px 24px 32px;
+      }
+
+      .name {
+        font-size: 24px;
+      }
+
+      .social-links {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toggle-wrap">
+    <button class="toggle-btn" onclick="toggleTheme()" aria-label="다크/라이트 모드 전환">
+      <span id="theme-icon">🌙</span>
+      <span id="theme-label">다크</span>
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="avatar">김</div>
+
+    <h1 class="name">김민수</h1>
+    <p class="title-company">마케팅 매니저 · 스타트업 허브</p>
+
+    <div class="divider"></div>
+
+    <p class="bio">5년차 B2B 마케터. 콘텐츠 마케팅과 그로스 해킹을 좋아합니다.<br>커피와 자동화 도구를 사랑합니다.</p>
+
+    <div class="contact-list">
+      <a href="mailto:minsu@example.com" class="contact-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-10 5L2 7"/>
+        </svg>
+        <div>
+          <span class="label">이메일</span>
+          <span class="value">minsu@example.com</span>
+        </div>
+      </a>
+
+      <a href="tel:01012345678" class="contact-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.79-1.79a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <div>
+          <span class="label">전화</span>
+          <span class="value">010-1234-5678</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="social-section">
+      <p class="social-title">링크</p>
+      <div class="social-links">
+        <a href="https://linkedin.com/in/minsu-kim" target="_blank" rel="noopener" class="social-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/minsu-dev" target="_blank" rel="noopener" class="social-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5a4.38 4.38 0 0 0-1.18-3 4 4 0 0 0-.06-3S17.5 2 16 3.5a13.38 13.38 0 0 0-7 0C7.5 2 5.76 2.3 5.76 2.3a4 4 0 0 0-.06 3A4.38 4.38 0 0 0 4.5 8.5c0 3.5 3 5.5 6 5.5a4.8 4.8 0 0 0-1 3.2V22"/>
+            <path d="M9 22c-4.51.912-5.001-2.5-7-3"/>
+          </svg>
+          GitHub
+        </a>
+        <a href="https://minsu.dev" target="_blank" rel="noopener" class="social-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+            <path d="M2 12h20"/>
+          </svg>
+          Blog
+        </a>
+      </div>
+    </div>
+
+    <p class="location">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      서울, 대한민국
+    </p>
+  </div>
+
+  <script>
+    const html = document.documentElement;
+    const icon = document.getElementById('theme-icon');
+    const label = document.getElementById('theme-label');
+
+    const saved = localStorage.getItem('theme');
+    if (saved) {
+      html.setAttribute('data-theme', saved);
+      updateToggle(saved);
+    }
+
+    function toggleTheme() {
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateToggle(next);
+    }
+
+    function updateToggle(theme) {
+      if (theme === 'dark') {
+        icon.textContent = '☀️';
+        label.textContent = '라이트';
+      } else {
+        icon.textContent = '🌙';
+        label.textContent = '다크';
+      }
+    }
+  </script>
+</body>
+</html>
